@@ -1,0 +1,197 @@
+.header-section {
+  margin-bottom: 25px;
+  p {
+    font-size: 15px;
+    color: var(--ion-color-medium);
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+.booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.booking-card {
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(229, 231, 235, 0.5);
+
+  .unit-image {
+    height: 160px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+
+    .status-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
+      &.pending {
+        background: #fffbeb;
+        color: #b45309;
+        border: 1px solid rgba(245, 158, 11, 0.2);
+      }
+
+      &.approved {
+        background: #ecfdf5;
+        color: #047857;
+        border: 1px solid rgba(16, 185, 129, 0.2);
+      }
+
+      &.rejected {
+        background: #fef2f2;
+        color: #b91c1c;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+      }
+    }
+  }
+
+  .card-details {
+    padding: 20px;
+
+    .unit-info {
+      margin-bottom: 15px;
+
+      .unit-type {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--ion-color-primary);
+        letter-spacing: 1px;
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .unit-name {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--ion-color-dark);
+        margin: 0 0 6px 0;
+      }
+
+      .unit-price {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--ion-color-success-shade);
+        margin: 0;
+
+        span {
+          font-size: 12px;
+          font-weight: 500;
+          color: var(--ion-color-medium);
+        }
+      }
+    }
+
+    .booking-meta {
+      border-top: 1px solid #f3f4f6;
+      padding-top: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--ion-color-medium);
+
+        ion-icon {
+          font-size: 18px;
+          color: var(--ion-color-primary);
+        }
+
+        &.notes-box {
+          align-items: flex-start;
+          background: #f9fafb;
+          padding: 12px 16px;
+          border-radius: 14px;
+          margin-top: 5px;
+          border-left: 3px solid var(--ion-color-primary-tint);
+
+          ion-icon {
+            margin-top: 2px;
+          }
+
+          p {
+            margin: 0;
+            font-style: italic;
+            line-height: 1.4;
+            color: var(--ion-color-dark-tint);
+          }
+        }
+      }
+    }
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  margin-top: 20px;
+  border: 1px solid rgba(229, 231, 235, 0.3);
+
+  .empty-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    background: #f0fdf4;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: var(--ion-color-primary);
+
+    ion-icon {
+      font-size: 36px;
+    }
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    color: var(--ion-color-dark);
+  }
+
+  p {
+    font-size: 14px;
+    color: var(--ion-color-medium);
+    margin: 0 0 25px 0;
+    line-height: 1.5;
+    max-width: 260px;
+  }
+
+  .find-btn {
+    --border-radius: 16px;
+    --background: var(--ion-color-primary);
+    height: 50px;
+    font-weight: 700;
+    width: 100%;
+    max-width: 200px;
+    text-transform: none;
+  }
+}

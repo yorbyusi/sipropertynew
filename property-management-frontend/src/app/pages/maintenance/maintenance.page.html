@@ -1,0 +1,51 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Maintenance Request</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="header-section">
+    <p>Need something fixed? Submit a request and our maintenance team will be on it.</p>
+  </div>
+
+  <div class="form-container">
+    <div class="form-group">
+      <ion-label>Issue Title</ion-label>
+      <ion-item lines="none" class="custom-input">
+        <ion-input placeholder="e.g., AC not cooling, Light bulb broken" [(ngModel)]="title"></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="form-group">
+      <ion-label>Description</ion-label>
+      <ion-item lines="none" class="custom-input textarea-item">
+        <ion-textarea rows="6" placeholder="Please provide more details about the problem..." [(ngModel)]="description"></ion-textarea>
+      </ion-item>
+    </div>
+
+    <ion-button expand="block" class="submit-button" (click)="submit()">
+      Submit Request
+    </ion-button>
+  </div>
+
+  <div class="section-header" style="margin-top: 30px;">
+    <h3>Your Requests</h3>
+  </div>
+
+  <ion-list lines="none" class="maintenance-list">
+    <ion-item *ngFor="let item of requests" class="maintenance-item">
+      <ion-label>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.unit_name || 'Apartment A-101' }} • {{ item.created_at | date:'dd MMM yyyy' }}</p>
+      </ion-label>
+      <ion-note slot="end" [class]="item.status">{{ item.status }}</ion-note>
+    </ion-item>
+    <div class="empty-state" *ngIf="requests.length === 0">
+      <p>No maintenance requests yet</p>
+    </div>
+  </ion-list>
+</ion-content>

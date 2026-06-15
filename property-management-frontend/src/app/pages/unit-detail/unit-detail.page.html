@@ -1,0 +1,96 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="transparent-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/unit-list" text="" color="light" class="back-btn-circle"></ion-back-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button class="share-btn-circle">
+        <ion-icon name="share-social-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="unit" class="detail-wrapper">
+    <div class="hero-section animate__animated animate__fadeIn">
+      <img [src]="unit.image_url || 'https://placehold.co/600x400?text=' + unit.name" alt="{{ unit.name }}" />
+      <div class="hero-overlay"></div>
+      <div class="status-chip animate__animated animate__fadeInRight" [class]="unit.status">
+        {{ unit.status === 'available' ? 'Tersedia' : 'Terisi' }}
+      </div>
+    </div>
+
+    <div class="info-container animate__animated animate__fadeInUp">
+      <div class="pull-handle"></div>
+      
+      <div class="main-header">
+        <div class="type-row">
+          <span class="type-label">{{ unit.type }}</span>
+          <div class="rating">
+            <ion-icon name="star" color="warning"></ion-icon>
+            <span>4.8 (24 Ulasan)</span>
+          </div>
+        </div>
+        <h1>{{ unit.name }}</h1>
+        <div class="price-row">
+          <div class="price-main">
+            <span class="curr">Rp</span>
+            <span class="val">{{ unit.price | number }}</span>
+            <span class="per">/bulan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="details-section">
+        <h3>Deskripsi</h3>
+        <p class="desc-text">{{ unit.description || 'Properti ini dirancang untuk kenyamanan maksimal dengan lokasi strategis dan fasilitas lengkap untuk kebutuhan gaya hidup modern Anda.' }}</p>
+      </div>
+
+      <div class="amenities-section">
+        <h3>Fasilitas Unggulan</h3>
+        <div class="amenity-grid">
+          <div class="amenity-card">
+            <div class="icon-bg"><ion-icon name="wifi-outline"></ion-icon></div>
+            <span>WiFi</span>
+          </div>
+          <div class="amenity-card">
+            <div class="icon-bg"><ion-icon name="snow-outline"></ion-icon></div>
+            <span>AC</span>
+          </div>
+          <div class="amenity-card">
+            <div class="icon-bg"><ion-icon name="bed-outline"></ion-icon></div>
+            <span>Kasur</span>
+          </div>
+          <div class="amenity-card">
+            <div class="icon-bg"><ion-icon name="shield-checkmark-outline"></ion-icon></div>
+            <span>24 Jam</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="location-section">
+        <h3>Lokasi</h3>
+        <div class="location-card">
+          <ion-icon name="location-outline"></ion-icon>
+          <span>Kec. Lowokwaru, Kota Malang, Jawa Timur</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border animate__animated animate__fadeInUp" *ngIf="unit">
+  <div class="footer-action">
+    <ion-button 
+      expand="block" 
+      class="primary-btn" 
+      [disabled]="unit.status !== 'available'" 
+      (click)="bookNow()">
+      <ion-icon name="calendar-outline" slot="start"></ion-icon>
+      Sewa Sekarang
+    </ion-button>
+  </div>
+</ion-footer>

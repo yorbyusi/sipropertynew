@@ -1,0 +1,76 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="main-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="" color="primary"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Tagihan & Pembayaran</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="content-wrapper">
+    <!-- Summary Section -->
+    <div class="summary-card">
+      <div class="card-bg-decoration"></div>
+      <div class="summary-content">
+        <p>Total Belum Dibayar</p>
+        <h1><span class="curr">Rp</span> {{ totalUnpaid | number }}</h1>
+        <div class="due-indicator" *ngIf="totalUnpaid > 0">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          <span>Segera lunasi pembayaran Anda</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bills List -->
+    <section class="section-container">
+      <div class="section-header">
+        <h2>Riwayat Tagihan</h2>
+      </div>
+
+      <div class="bill-list">
+        <div 
+          class="bill-card" 
+          *ngFor="let bill of billings" 
+          [class.paid]="bill.status === 'paid'">
+          
+          <div class="bill-header">
+            <div class="period-info">
+              <h3>{{ bill.period }}</h3>
+              <p>{{ bill.unit_name || 'Unit Properti' }}</p>
+            </div>
+            <div class="status-badge" [class]="bill.status">
+              {{ bill.status === 'paid' ? 'Lunas' : 'Belum Lunas' }}
+            </div>
+          </div>
+
+          <div class="bill-body">
+            <div class="info-row">
+              <span class="label">Jatuh Tempo</span>
+              <span class="value">{{ bill.due_date | date:'dd MMM yyyy' }}</span>
+            </div>
+            <div class="info-row total-row">
+              <span class="label">Total Tagihan</span>
+              <span class="value price">Rp {{ bill.amount | number }}</span>
+            </div>
+          </div>
+
+          <div class="bill-footer" *ngIf="bill.status === 'unpaid'">
+            <ion-button expand="block" class="pay-btn" (click)="payBill(bill)">
+              Bayar Sekarang
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" *ngIf="billings.length === 0">
+        <div class="empty-icon">
+          <ion-icon name="receipt-outline"></ion-icon>
+        </div>
+        <h3>Belum ada tagihan</h3>
+        <p>Semua tagihan Anda akan muncul di sini.</p>
+      </div>
+    </section>
+  </div>
+</ion-content>

@@ -1,0 +1,53 @@
+<ion-content [fullscreen]="true">
+  <div class="login-bg">
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+  </div>
+
+  <div class="login-wrapper">
+    <div class="header-section animate__animated animate__fadeInDown">
+      <div class="logo-wrapper">
+        <ion-icon name="business"></ion-icon>
+      </div>
+      <h1 class="app-name">SiProperti</h1>
+      <p class="app-tagline">Solusi Manajemen Properti Modern</p>
+    </div>
+
+    <div class="form-container animate__animated animate__fadeInUp">
+      <div class="welcome-text">
+        <h2>Selamat Datang</h2>
+        <p>Masuk ke akun penyewa Anda</p>
+      </div>
+
+      <div class="input-stack">
+        <div class="input-group">
+          <label>Alamat Email</label>
+          <div class="input-box">
+            <ion-icon name="mail-outline"></ion-icon>
+            <input type="email" placeholder="nama@email.com" [(ngModel)]="email">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="label-row">
+            <label>Kata Sandi</label>
+            <a (click)="forgotPassword()" class="forgot-link">Lupa?</a>
+          </div>
+          <div class="input-box">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <input type="password" placeholder="••••••••" [(ngModel)]="password">
+          </div>
+        </div>
+      </div>
+
+      <ion-button expand="block" class="primary-btn" (click)="login()">
+        Masuk Sekarang
+        <ion-icon name="arrow-forward" slot="end"></ion-icon>
+      </ion-button>
+
+      <div class="bottom-info">
+        <p>Belum punya akun? <a (click)="goToRegister()">Daftar Sekarang</a></p>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,32 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Activity History</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list lines="none" class="history-list">
+    <div *ngFor="let group of historyGroups">
+      <div class="date-header">{{ group.date }}</div>
+      
+      <ion-item *ngFor="let item of group.items" class="history-item">
+        <div class="icon-section" [class]="item.activity_type">
+          <ion-icon [name]="getIcon(item.activity_type)"></ion-icon>
+        </div>
+        <ion-label>
+          <h2>{{ item.activity_type | uppercase }}</h2>
+          <p>{{ item.description }}</p>
+          <span class="time">{{ item.created_at | date:'HH:mm' }}</span>
+        </ion-label>
+      </ion-item>
+    </div>
+
+    <div class="empty-state" *ngIf="historyGroups.length === 0">
+      <ion-icon name="time-outline"></ion-icon>
+      <p>No activity history yet</p>
+    </div>
+  </ion-list>
+</ion-content>

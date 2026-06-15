@@ -1,0 +1,51 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Submit Complaint</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="header-section">
+    <p>Report an issue or provide feedback. Our team will review it shortly.</p>
+  </div>
+
+  <div class="form-container">
+    <div class="form-group">
+      <ion-label>Complaint Title</ion-label>
+      <ion-item lines="none" class="custom-input">
+        <ion-input placeholder="e.g., Water Leakage, Noise Issue" [(ngModel)]="title"></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="form-group">
+      <ion-label>Description</ion-label>
+      <ion-item lines="none" class="custom-input textarea-item">
+        <ion-textarea rows="6" placeholder="Please describe the issue in detail..." [(ngModel)]="description"></ion-textarea>
+      </ion-item>
+    </div>
+
+    <ion-button expand="block" class="submit-button" (click)="submit()">
+      Submit Complaint
+    </ion-button>
+  </div>
+
+  <div class="section-header" style="margin-top: 30px;">
+    <h3>Your Complaints</h3>
+  </div>
+
+  <ion-list lines="none" class="complaint-list">
+    <ion-item *ngFor="let item of complaints" class="complaint-item">
+      <ion-label>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.created_at | date:'dd MMM yyyy' }}</p>
+      </ion-label>
+      <ion-note slot="end" [class]="item.status">{{ item.status }}</ion-note>
+    </ion-item>
+    <div class="empty-state" *ngIf="complaints.length === 0">
+      <p>No complaints submitted yet</p>
+    </div>
+  </ion-list>
+</ion-content>

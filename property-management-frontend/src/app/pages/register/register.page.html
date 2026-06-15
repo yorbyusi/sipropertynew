@@ -1,0 +1,81 @@
+<ion-content [fullscreen]="true">
+  <div class="register-bg">
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+  </div>
+
+  <div class="register-wrapper">
+    <!-- Header -->
+    <div class="header-section animate__animated animate__fadeInDown">
+      <div class="logo-wrapper">
+        <ion-icon name="business"></ion-icon>
+      </div>
+      <h1 class="app-name">SiProperti</h1>
+      <p class="app-tagline">Daftar sebagai penyewa baru</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-container animate__animated animate__fadeInUp">
+      <div class="welcome-text">
+        <h2>Buat Akun</h2>
+        <p>Isi data di bawah untuk mendaftar</p>
+      </div>
+
+      <div class="input-stack">
+        <!-- Nama -->
+        <div class="input-group">
+          <label>Nama Lengkap <span class="required">*</span></label>
+          <div class="input-box">
+            <ion-icon name="person-outline"></ion-icon>
+            <input type="text" placeholder="Nama lengkap Anda" [(ngModel)]="name">
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="input-group">
+          <label>Alamat Email <span class="required">*</span></label>
+          <div class="input-box">
+            <ion-icon name="mail-outline"></ion-icon>
+            <input type="email" placeholder="nama@email.com" [(ngModel)]="email">
+          </div>
+        </div>
+
+        <!-- Nomor HP -->
+        <div class="input-group">
+          <label>Nomor Telepon</label>
+          <div class="input-box">
+            <ion-icon name="call-outline"></ion-icon>
+            <input type="tel" placeholder="08xxxxxxxxxx (opsional)" [(ngModel)]="phone">
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+          <label>Kata Sandi <span class="required">*</span></label>
+          <div class="input-box">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <input type="password" placeholder="Min. 6 karakter" [(ngModel)]="password">
+          </div>
+        </div>
+
+        <!-- Konfirmasi Password -->
+        <div class="input-group">
+          <label>Konfirmasi Kata Sandi <span class="required">*</span></label>
+          <div class="input-box">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+            <input type="password" placeholder="Ulangi kata sandi" [(ngModel)]="confirmPassword">
+          </div>
+        </div>
+      </div>
+
+      <ion-button expand="block" class="primary-btn" (click)="register()">
+        Daftar Sekarang
+        <ion-icon name="arrow-forward" slot="end"></ion-icon>
+      </ion-button>
+
+      <div class="bottom-info">
+        <p>Sudah punya akun? <a (click)="goToLogin()">Masuk di sini</a></p>
+      </div>
+    </div>
+  </div>
+</ion-content>

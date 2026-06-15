@@ -1,0 +1,175 @@
+<ion-content [fullscreen]="true">
+  <!-- Modern blurred backgrounds -->
+  <div class="home-bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="home-scroll-container">
+    <!-- Header Section -->
+    <div class="custom-header animate__animated animate__fadeInDown">
+      <div class="user-greeting">
+        <span class="greeting-prefix">Selamat Datang,</span>
+        <h1 class="greeting-name">{{ userName }} <span class="wave">👋</span></h1>
+      </div>
+      <div class="header-avatar" routerLink="/profile">
+        <span class="avatar-initials">{{ userName ? userName.substring(0, 2).toUpperCase() : 'US' }}</span>
+        <div class="avatar-badge"></div>
+      </div>
+    </div>
+
+    <!-- Quick Stats Cards (Unit & Bills) -->
+    <div class="quick-stats-row animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+      <div class="stat-card unit-card">
+        <div class="stat-card-overlay"></div>
+        <div class="stat-card-content">
+          <div class="card-icon-container">
+            <ion-icon name="home"></ion-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Unit Aktif Anda</span>
+            <h2 class="stat-value">{{ currentUnit || 'Belum Ada' }}</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card bill-card" routerLink="/billing">
+        <div class="stat-card-overlay"></div>
+        <div class="stat-card-content">
+          <div class="card-icon-container">
+            <ion-icon name="receipt"></ion-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Tagihan Menunggu</span>
+            <h2 class="stat-value">{{ unpaidBillsCount }} <span class="stat-unit">Tagihan</span></h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid Quick Actions -->
+    <div class="actions-section animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+      <div class="section-title-row">
+        <div>
+          <h3>Layanan & Fitur</h3>
+          <span class="section-subtitle">Akses cepat menu utama</span>
+        </div>
+      </div>
+
+      <div class="premium-grid">
+        <div class="premium-tile tile-blue" routerLink="/unit-list">
+          <div class="tile-icon-bg">
+            <ion-icon name="search-outline"></ion-icon>
+          </div>
+          <div class="tile-content">
+            <h4>Cari Unit</h4>
+            <p>Sewa properti baru</p>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="tile-arrow"></ion-icon>
+        </div>
+
+        <div class="premium-tile tile-amber" routerLink="/booking">
+          <div class="tile-icon-bg">
+            <ion-icon name="business-outline"></ion-icon>
+          </div>
+          <div class="tile-content">
+            <h4>Booking Saya</h4>
+            <p>Status pengajuan sewa</p>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="tile-arrow"></ion-icon>
+        </div>
+
+        <div class="premium-tile tile-emerald" routerLink="/billing">
+          <div class="tile-icon-bg">
+            <ion-icon name="card-outline"></ion-icon>
+          </div>
+          <div class="tile-content">
+            <h4>Tagihan</h4>
+            <p>Bayar tagihan Anda</p>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="tile-arrow"></ion-icon>
+        </div>
+
+        <div class="premium-tile tile-rose" routerLink="/complaint">
+          <div class="tile-icon-bg">
+            <ion-icon name="megaphone-outline"></ion-icon>
+          </div>
+          <div class="tile-content">
+            <h4>Laporan</h4>
+            <p>Ajukan keluhan</p>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="tile-arrow"></ion-icon>
+        </div>
+
+        <div class="premium-tile tile-sky" routerLink="/maintenance">
+          <div class="tile-icon-bg">
+            <ion-icon name="build-outline"></ion-icon>
+          </div>
+          <div class="tile-content">
+            <h4>Layanan</h4>
+            <p>Request perbaikan</p>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="tile-arrow"></ion-icon>
+        </div>
+
+        <div class="premium-tile tile-violet" routerLink="/history">
+          <div class="tile-icon-bg">
+            <ion-icon name="time-outline"></ion-icon>
+          </div>
+          <div class="tile-content">
+            <h4>Riwayat</h4>
+            <p>Jejak aktivitas Anda</p>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="tile-arrow"></ion-icon>
+        </div>
+
+        <div class="premium-tile tile-slate" routerLink="/profile" style="grid-column: span 2;">
+          <div class="tile-icon-bg">
+            <ion-icon name="person-outline"></ion-icon>
+          </div>
+          <div class="tile-content">
+            <h4>Profil Saya</h4>
+            <p>Perbarui info pribadi & kata sandi akun</p>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="tile-arrow"></ion-icon>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity Section -->
+    <div class="activity-section animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+      <div class="section-title-row">
+        <div>
+          <h3>Aktivitas Terakhir</h3>
+          <span class="section-subtitle">Log aktivitas terdekat</span>
+        </div>
+        <a routerLink="/history" class="view-all-link">Lihat Semua</a>
+      </div>
+
+      <div class="activity-card-container">
+        <div class="premium-activity-card" *ngFor="let item of recentActivities; let i = index">
+          <div class="activity-icon-container" [class]="item.color">
+            <ion-icon [name]="item.icon"></ion-icon>
+          </div>
+          <div class="activity-card-body">
+            <h4>{{ item.title }}</h4>
+            <span class="activity-time">{{ item.date }}</span>
+          </div>
+          <div class="activity-badge" [class]="item.status.toLowerCase()">
+            {{ item.status }}
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="premium-empty-state" *ngIf="recentActivities.length === 0">
+          <div class="empty-icon-circle">
+            <ion-icon name="calendar-clear-outline"></ion-icon>
+          </div>
+          <h4>Belum Ada Aktivitas</h4>
+          <p>Semua log sewa, pembayaran, & komplain akan tampil di sini.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

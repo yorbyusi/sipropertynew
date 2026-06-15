@@ -1,0 +1,93 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="main-toolbar animate__animated animate__fadeInDown">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="" color="primary"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cari Properti</ion-title>
+  </ion-toolbar>
+  <div class="search-container animate__animated animate__fadeInDown">
+    <ion-searchbar 
+      mode="ios" 
+      placeholder="Cari nama atau tipe..." 
+      (ionInput)="filterUnits($event)"
+      class="custom-searchbar">
+    </ion-searchbar>
+  </div>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="content-wrapper">
+    <!-- Filter Section -->
+    <div class="filter-section animate__animated animate__fadeIn">
+      <div class="scroll-wrapper">
+        <div 
+          class="filter-pill" 
+          [class.active]="selectedType === 'All'" 
+          (click)="setType('All')">Semua</div>
+        <div 
+          class="filter-pill" 
+          [class.active]="selectedType === 'Kost'" 
+          (click)="setType('Kost')">Kost</div>
+        <div 
+          class="filter-pill" 
+          [class.active]="selectedType === 'Apartment'" 
+          (click)="setType('Apartment')">Apartemen</div>
+        <div 
+          class="filter-pill" 
+          [class.active]="selectedType === 'House'" 
+          (click)="setType('House')">Rumah</div>
+      </div>
+    </div>
+
+    <!-- Unit Grid -->
+    <div class="unit-grid">
+      <div 
+        class="unit-card animate__animated animate__fadeInUp" 
+        *ngFor="let unit of filteredUnits; let i = index" 
+        [style.animation-delay]="(i * 0.05) + 's'"
+        (click)="viewDetail(unit)">
+        <div class="image-wrapper">
+          <img [src]="unit.image_url || 'https://placehold.co/600x400?text=' + unit.name" alt="{{ unit.name }}" />
+          <div class="overlay-gradient"></div>
+          <div class="status-pill" [class]="unit.status">{{ unit.status === 'available' ? 'Tersedia' : 'Terisi' }}</div>
+          <div class="type-pill">{{ unit.type }}</div>
+        </div>
+        
+        <div class="info-content">
+          <h3 class="unit-name">{{ unit.name }}</h3>
+          
+          <div class="meta-info">
+            <div class="feature">
+              <ion-icon name="bed-outline"></ion-icon>
+              <span>1 Kamar</span>
+            </div>
+            <div class="feature">
+              <ion-icon name="wifi-outline"></ion-icon>
+              <span>Gratis WiFi</span>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <div class="price-box">
+              <span class="currency">Rp</span>
+              <span class="amount">{{ unit.price | number }}</span>
+              <span class="period">/bulan</span>
+            </div>
+            <div class="view-btn">
+              <ion-icon name="chevron-forward"></ion-icon>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="filteredUnits.length === 0">
+      <div class="empty-icon">
+        <ion-icon name="business-outline"></ion-icon>
+      </div>
+      <h3>Tidak ada unit ditemukan</h3>
+      <p>Coba gunakan kata kunci pencarian lain atau ganti filter tipe properti.</p>
+    </div>
+  </div>
+</ion-content>

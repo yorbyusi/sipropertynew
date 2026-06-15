@@ -1,0 +1,109 @@
+<ion-content [fullscreen]="true" class="profile-content">
+
+  <!-- Header Hero -->
+  <div class="profile-hero">
+    <ion-button fill="clear" class="back-btn" (click)="goBack()">
+      <ion-icon name="arrow-back" slot="icon-only" style="color:white;font-size:1.4rem;"></ion-icon>
+    </ion-button>
+    <div class="avatar-circle">{{ getInitials(user?.name) }}</div>
+    <h2 class="hero-name">{{ user?.name || 'Loading...' }}</h2>
+    <p class="hero-email">{{ user?.email }}</p>
+    <span class="role-badge">{{ user?.role | titlecase }}</span>
+  </div>
+
+  <!-- Segment Toggle -->
+  <div class="segment-wrap">
+    <ion-segment [(ngModel)]="activeSegment" mode="md">
+      <ion-segment-button value="info">
+        <ion-label>My Profile</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="password">
+        <ion-label>Change Password</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- ─── Profile Info ─────────────────────────────────────────── -->
+  <div class="section-card" *ngIf="activeSegment === 'info'">
+
+    <div *ngIf="!isEditing">
+      <div class="info-row">
+        <ion-icon name="person-outline" class="info-icon"></ion-icon>
+        <div>
+          <label>Full Name</label>
+          <p>{{ user?.name || '—' }}</p>
+        </div>
+      </div>
+      <div class="info-row">
+        <ion-icon name="mail-outline" class="info-icon"></ion-icon>
+        <div>
+          <label>Email</label>
+          <p>{{ user?.email || '—' }}</p>
+        </div>
+      </div>
+      <div class="info-row">
+        <ion-icon name="call-outline" class="info-icon"></ion-icon>
+        <div>
+          <label>Phone</label>
+          <p>{{ user?.phone || 'Not set' }}</p>
+        </div>
+      </div>
+      <ion-button expand="block" class="action-btn" (click)="isEditing = true">
+        <ion-icon name="pencil-outline" slot="start"></ion-icon>
+        Edit Profile
+      </ion-button>
+    </div>
+
+    <!-- Edit Form -->
+    <form [formGroup]="editForm" *ngIf="isEditing">
+      <div class="form-group">
+        <label class="field-label">Full Name</label>
+        <ion-input formControlName="name" placeholder="Enter your name" class="custom-input" fill="outline"></ion-input>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Phone Number</label>
+        <ion-input formControlName="phone" type="tel" placeholder="e.g. 08123456789" class="custom-input" fill="outline"></ion-input>
+      </div>
+      <div class="d-flex gap-2 mt-4">
+        <ion-button fill="outline" expand="block" class="flex-1" (click)="isEditing = false">
+          Cancel
+        </ion-button>
+        <ion-button expand="block" class="flex-1 action-btn" [disabled]="editForm.invalid" (click)="saveProfile()">
+          <ion-icon name="checkmark-outline" slot="start"></ion-icon>
+          Save
+        </ion-button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ─── Change Password ──────────────────────────────────────── -->
+  <div class="section-card" *ngIf="activeSegment === 'password'">
+    <form [formGroup]="passwordForm">
+      <div class="form-group">
+        <label class="field-label">Current Password</label>
+        <ion-input formControlName="current_password" type="password" placeholder="Enter current password" class="custom-input" fill="outline"></ion-input>
+      </div>
+      <div class="form-group">
+        <label class="field-label">New Password</label>
+        <ion-input formControlName="new_password" type="password" placeholder="Min. 6 characters" class="custom-input" fill="outline"></ion-input>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Confirm New Password</label>
+        <ion-input formControlName="new_password_confirmation" type="password" placeholder="Repeat new password" class="custom-input" fill="outline"></ion-input>
+      </div>
+      <ion-button expand="block" class="action-btn mt-3" [disabled]="passwordForm.invalid" (click)="changePassword()">
+        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        Change Password
+      </ion-button>
+    </form>
+  </div>
+
+  <!-- Logout Button -->
+  <div class="logout-section">
+    <ion-button expand="block" fill="outline" color="danger" (click)="confirmLogout()">
+      <ion-icon name="log-out-outline" slot="start"></ion-icon>
+      Logout
+    </ion-button>
+  </div>
+
+</ion-content>

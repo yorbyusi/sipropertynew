@@ -1,0 +1,56 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Booking Saya</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="header-section">
+    <p>Pantau status pengajuan sewa properti Anda secara langsung di sini.</p>
+  </div>
+
+  <div class="booking-list" *ngIf="bookings && bookings.length > 0">
+    <div class="booking-card animate__animated animate__fadeInUp" *ngFor="let item of bookings; let i = index" [style.animation-delay]="(i * 0.1) + 's'">
+      <div class="unit-image" [style.background-image]="'url(' + (item.unit?.image_url || 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=80&w=800') + ')'">
+        <div class="status-badge" [class]="item.status">
+          {{ item.status }}
+        </div>
+      </div>
+      
+      <div class="card-details">
+        <div class="unit-info">
+          <span class="unit-type">{{ item.unit?.type }}</span>
+          <h2 class="unit-name">{{ item.unit?.name }}</h2>
+          <p class="unit-price">Rp {{ item.unit?.price?.toLocaleString() }}<span> / bulan</span></p>
+        </div>
+
+        <div class="booking-meta">
+          <div class="meta-item">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <span>Tanggal Booking: {{ item.booking_date | date:'dd MMM yyyy' }}</span>
+          </div>
+          
+          <div class="meta-item notes-box" *ngIf="item.notes">
+            <ion-icon name="document-text-outline"></ion-icon>
+            <p>"{{ item.notes }}"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state animate__animated animate__fadeIn" *ngIf="!bookings || bookings.length === 0">
+    <div class="empty-icon-wrapper">
+      <ion-icon name="business-outline"></ion-icon>
+    </div>
+    <h2>Belum Ada Booking</h2>
+    <p>Anda belum melakukan pemesanan unit properti apa pun saat ini.</p>
+    <ion-button expand="block" routerLink="/unit-list" class="find-btn">
+      Cari Unit Properti
+    </ion-button>
+  </div>
+</ion-content>
