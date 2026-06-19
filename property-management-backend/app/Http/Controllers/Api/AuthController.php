@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Auth\Events\Registered;
 
 class AuthController extends Controller
 {
@@ -25,11 +26,20 @@ class AuthController extends Controller
 
         $token = $user->createToken('auth_token')->plainTextToken;
 
-        return response()->json([
+        $response = [
             'user'       => $user,
             'token'      => $token,
             'token_type' => 'Bearer',
-        ]);
+        ];
+
+        if (!$user->hasVerifiedEmail()) {
+            $response['message'] = 'Akun Anda belum diverifikasi. Silakan cek email Anda untuk link verifikasi.';
+            $response['needs_verification'] = true;
+        } else {
+            $response['message'] = 'Login berhasil.';
+        }
+
+        return response()->json($response);
     }
 
     public function logout(Request $request)
@@ -95,9 +105,12 @@ class AuthController extends Controller
             'role'     => 'tenant',
         ]);
 
+        $user->sendEmailVerificationNotification();
+
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
+            'message'    => 'Registrasi berhasil. Silakan cek email Anda untuk verifikasi akun.',
             'user'       => $user,
             'token'      => $token,
             'token_type' => 'Bearer',
