@@ -35,7 +35,8 @@ export class UnitDetailPage implements OnInit {
         this.unit = res;
       },
       error: (err) => {
-        this.loadMockData(id);
+        console.error('API error:', err);
+        this.showToast('Gagal memuat data unit dari database. Pastikan unit dengan ID tersebut ada.', 'danger');
       }
     });
   }
@@ -71,17 +72,20 @@ export class UnitDetailPage implements OnInit {
     const loading = await this.loadingCtrl.create({ message: 'Processing booking...' });
     await loading.present();
 
-    this.apiService.createBooking({ unit_id: this.unit.id, booking_date: new Date().toISOString() }).subscribe({
+    // Pastikan format tanggal adalah YYYY-MM-DD
+    const bookingDate = new Date().toISOString().split('T')[0];
+
+    this.apiService.createBooking({ unit_id: this.unit.id, booking_date: bookingDate }).subscribe({
       next: (res) => {
         loading.dismiss();
         this.showToast('Booking submitted successfully! Waiting for admin approval.', 'success');
-        this.router.navigate(['/home']);
+        this.router.navigate(['/pages/booking']);
       },
       error: (err) => {
         loading.dismiss();
-        // For simulation, success even if API fails
-        this.showToast('Booking submitted successfully (Simulation)!', 'success');
-        this.router.navigate(['/home']);
+        console.error('Booking Error:', err);
+        const msg = err?.error?.message || 'Booking gagal. Silakan coba lagi.';
+        this.showToast(msg, 'danger');
       }
     });
   }

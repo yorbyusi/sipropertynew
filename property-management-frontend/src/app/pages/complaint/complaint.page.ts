@@ -29,16 +29,9 @@ export class ComplaintPage implements OnInit {
         this.complaints = res;
       },
       error: (err) => {
-        this.loadMockData();
+        console.error('Failed to load complaints:', err);
       }
     });
-  }
-
-  loadMockData() {
-    this.complaints = [
-      { id: 1, title: 'Late Night Noise', status: 'pending', created_at: new Date(Date.now() - 86400000 * 2) },
-      { id: 2, title: 'Trash Collection Issue', status: 'resolved', created_at: new Date(Date.now() - 86400000 * 10) }
-    ];
   }
 
   async submit() {
@@ -56,22 +49,16 @@ export class ComplaintPage implements OnInit {
     }).subscribe({
       next: (res) => {
         loading.dismiss();
-        this.showToast('Complaint submitted successfully!', 'success');
+        this.showToast('Komplain berhasil dikirim!', 'success');
         this.title = '';
         this.description = '';
         this.loadComplaints();
       },
       error: (err) => {
         loading.dismiss();
-        // Simulation success
-        this.complaints.unshift({
-          title: this.title,
-          status: 'pending',
-          created_at: new Date()
-        });
-        this.showToast('Complaint submitted (Simulation)!', 'success');
-        this.title = '';
-        this.description = '';
+        console.error('Complaint API Error:', err);
+        const msg = err?.error?.message || 'Gagal mengirim komplain. Silakan coba lagi.';
+        this.showToast(msg, 'danger');
       }
     });
   }

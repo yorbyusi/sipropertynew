@@ -14,8 +14,7 @@ export class AppComponent {
   }
 
   initializeApp() {
-    if (!this.authService.isAuthenticated()) {
-      this.router.navigate(['/login']);
-    }
+    // Kita biarkan splash screen yang mengatur routing awal (Splash -> Home / Welcome).
+    // Jangan langsung force ke /login di sini agar splash dan welcome bisa tampil.
   }
 }

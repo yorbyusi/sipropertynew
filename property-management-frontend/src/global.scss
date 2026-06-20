@@ -1,24 +1,20 @@
 /*
- * App Global CSS
+ * CSS Global Aplikasi
  * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
+ * Letakkan aturan gaya di sini yang ingin Anda terapkan secara global.
+ * Gaya ini berlaku untuk seluruh aplikasi, bukan hanya satu komponen.
  */
 
-/* Core CSS required for Ionic components to work properly */
+/* CSS Inti yang dibutuhkan agar komponen Ionic berfungsi dengan baik */
 @import "@ionic/angular/css/core.css";
 
-/* Basic CSS for apps built with Ionic */
+/* CSS Dasar untuk aplikasi yang dibangun dengan Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
+/* Utilitas CSS opsional */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
@@ -26,12 +22,207 @@
 @import "@ionic/angular/css/flex-utils.css";
 
 /**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
+ * Ionic Mode Gelap (Dark Mode)
  */
-
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+/* ==========================================================================
+   GAYA TOMBOL GLOBAL (Estetika & Hierarki)
+   ========================================================================== */
+
+/* Gaya dasar tombol agar terlihat lebih modern dan bersih */
+ion-button {
+  --border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: none; /* Menghilangkan huruf kapital semua agar lebih modern */
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+/* 1. Tombol Utama (Warna Penuh) - Aksi Utama */
+ion-button[color="primary"]:not([fill="outline"]):not([fill="clear"]) {
+  --box-shadow: 0 4px 14px rgba(var(--ion-color-primary-rgb), 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  
+  &::part(native):active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 8px rgba(var(--ion-color-primary-rgb), 0.15);
+  }
+}
+
+/* 2. Tombol Sekunder (Warna Lembut) - Aksi Alternatif */
+ion-button[color="secondary"]:not([fill="outline"]), 
+ion-button[color="light"]:not([fill="outline"]) {
+  --background: rgba(var(--ion-color-primary-rgb), 0.08);
+  --color: var(--ion-color-primary);
+  --box-shadow: none;
+}
+
+/* 3. Tombol Bahaya (Merah) - Aksi Destruktif (Hapus, Batal) */
+ion-button[color="danger"]:not([fill="outline"]) {
+  --box-shadow: 0 4px 14px rgba(var(--ion-color-danger-rgb), 0.3);
+  --background: var(--ion-color-danger);
+}
+
+/* 4. Tombol Garis Luar (Outline) */
+ion-button[fill="outline"] {
+  --border-width: 2px;
+  --border-style: solid;
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   GAYA MODAL / PERINGATAN GLOBAL (Konfirmasi)
+   ========================================================================== */
+
+/* Kotak Peringatan/Modal */
+.alert-wrapper {
+  border-radius: 20px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+.alert-title {
+  font-weight: 800 !important;
+  font-size: 18px !important;
+}
+
+/* Tata Letak Grup Tombol Peringatan */
+.alert-button-group {
+  padding: 12px 16px 16px !important;
+  gap: 12px;
+  display: flex !important;
+  flex-direction: row !important;
+}
+
+/* Gaya Dasar Tombol Peringatan */
+.alert-button {
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  flex: 1;
+  margin: 0 !important;
+  min-height: 44px;
+}
+
+/* Tombol Batal (Kiri) */
+.alert-button.alert-button-role-cancel {
+  background: rgba(var(--ion-color-medium-rgb), 0.1) !important;
+  color: var(--ion-color-medium) !important;
+  border: 1px solid rgba(var(--ion-color-medium-rgb), 0.2) !important;
+}
+
+/* Tombol Konfirmasi / Aksi Utama (Kanan) */
+.alert-button:not(.alert-button-role-cancel) {
+  background: var(--ion-color-primary) !important;
+  color: var(--ion-color-primary-contrast) !important;
+  box-shadow: 0 4px 10px rgba(var(--ion-color-primary-rgb), 0.2) !important;
+}
+
+
+/* ==========================================================================
+   GAYA FORMULIR & INPUT GLOBAL (Bersih & Modern)
+   ========================================================================== */
+
+/* Input, Area Teks, Pilihan yang Modern */
+ion-input, ion-textarea, ion-select, ion-datetime-button {
+  --background: #ffffff;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  --border-radius: 12px;
+  --placeholder-color: var(--ion-color-medium);
+  --placeholder-opacity: 0.7;
+  --color: #0f172a; /* Paksa teks gelap di mode terang */
+  font-size: 15px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  margin-top: 8px;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+/* Label Formulir */
+ion-label, .form-label, label {
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  color: var(--ion-color-primary) !important;
+  display: block;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+
+/* Penyesuaian Header & Tombol Kembali */
+ion-toolbar {
+  --background: var(--ion-background-color); /* Memastikan latar belakang sesuai tema */
+  --border-width: 0;
+}
+ion-title {
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--ion-text-color) !important; /* Memastikan judul mengikuti warna teks tema */
+}
+ion-back-button {
+  --color: var(--ion-color-primary);
+}
+
+
+/* ==========================================================================
+   PERBAIKAN MODE GELAP (Kontras & Keterbacaan)
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  
+  /* Input di mode gelap */
+  ion-input, ion-textarea, ion-select, ion-datetime-button {
+    --background: #1e293b; /* Warna Abu-abu Biru Gelap */
+    --color: #f8fafc; /* Teks Putih Terang */
+    --placeholder-color: #94a3b8; /* Placeholder Abu-abu */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Label di mode gelap */
+  ion-label, .form-label, label {
+    color: #94a3b8 !important; /* Teks Abu-abu */
+  }
+
+  /* Header / Tombol kembali di mode gelap */
+  ion-title {
+    color: #f8fafc !important; /* Judul Putih Terang */
+  }
+  
+  /* Membuat Tombol Kembali terlihat jelas (Warna Emas/Sekunder) */
+  ion-back-button, ion-buttons ion-button {
+    --color: var(--ion-color-secondary) !important;
+    color: var(--ion-color-secondary) !important;
+  }
+  
+  /* Paragraf dan deskripsi teks */
+  p, span.description, .text-muted {
+    color: #cbd5e1 !important; /* Teks Abu-abu Terang */
+  }
+
+  /* Latar belakang halaman di mode gelap */
+  ion-content {
+    --background: #0f172a; /* Biru Gelap (Navy) */
+  }
+
+  /* Modal/Alert di mode gelap */
+  .alert-wrapper {
+    background: #1e293b !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .alert-title, .alert-message {
+    color: #f8fafc !important;
+  }
+  .alert-button.alert-button-role-cancel {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #cbd5e1 !important;
+  }
+  .alert-button:not(.alert-button-role-cancel) {
+    background: var(--ion-color-secondary) !important; /* Warna Emas */
+    color: #000000 !important;
+    box-shadow: 0 4px 10px rgba(var(--ion-color-secondary-rgb), 0.3) !important;
+  }
+}

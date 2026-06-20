@@ -22,7 +22,7 @@ export class BookingPage implements OnInit {
         this.bookings = res;
       },
       error: (err) => {
-        this.loadMockData();
+        console.error('Failed to load bookings from API:', err);
       }
     });
   }

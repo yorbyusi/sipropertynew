@@ -42,6 +42,13 @@ export class AuthService {
       }));
   }
 
+  resendEmailVerification(): Observable<any> {
+    const token = localStorage.getItem('token');
+    return this.http.post<any>(`${this.apiUrl}/email/resend-verification`, {}, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+  }
+
   logout() {
     localStorage.removeItem('token');
     localStorage.removeItem('currentUser');

@@ -19,8 +19,23 @@ export class MaintenancePage implements OnInit {
     private toastCtrl: ToastController
   ) {}
 
+  activeUnitId: any = null;
+
   ngOnInit() {
+    this.checkActiveUnit();
     this.loadRequests();
+  }
+
+  checkActiveUnit() {
+    this.apiService.getBookings().subscribe({
+      next: (res) => {
+        // Find an active booking or just get the first one's unit_id
+        if (res && res.length > 0) {
+          this.activeUnitId = res[0].unit_id;
+        }
+      },
+      error: (err) => console.error('Failed to load active unit:', err)
+    });
   }
 
   loadRequests() {
@@ -29,16 +44,9 @@ export class MaintenancePage implements OnInit {
         this.requests = res;
       },
       error: (err) => {
-        this.loadMockData();
+        console.error('Failed to load maintenance requests:', err);
       }
     });
-  }
-
-  loadMockData() {
-    this.requests = [
-      { id: 1, title: 'AC Filter Cleaning', status: 'scheduled', created_at: new Date(Date.now() - 86400000) },
-      { id: 2, title: 'Bathroom Leak', status: 'completed', created_at: new Date(Date.now() - 86400000 * 5) }
-    ];
   }
 
   async submit() {
@@ -47,32 +55,31 @@ export class MaintenancePage implements OnInit {
       return;
     }
 
-    const loading = await this.loadingCtrl.create({ message: 'Submitting request...' });
+    if (!this.activeUnitId) {
+      this.showToast('Anda belum memiliki unit aktif untuk mengajukan layanan.', 'danger');
+      return;
+    }
+
+    const loading = await this.loadingCtrl.create({ message: 'Mengirim permintaan...' });
     await loading.present();
 
     this.apiService.createMaintenance({ 
-      unit_id: 1, // Defaulting to 1 for simulation
+      unit_id: this.activeUnitId, 
       title: this.title, 
       description: this.description 
     }).subscribe({
       next: (res) => {
         loading.dismiss();
-        this.showToast('Request submitted successfully!', 'success');
+        this.showToast('Permintaan berhasil dikirim!', 'success');
         this.title = '';
         this.description = '';
         this.loadRequests();
       },
       error: (err) => {
         loading.dismiss();
-        // Simulation success
-        this.requests.unshift({
-          title: this.title,
-          status: 'pending',
-          created_at: new Date()
-        });
-        this.showToast('Request submitted (Simulation)!', 'success');
-        this.title = '';
-        this.description = '';
+        console.error('Maintenance API Error:', err);
+        const msg = err?.error?.message || 'Gagal mengirim permintaan. Silakan coba lagi.';
+        this.showToast(msg, 'danger');
       }
     });
   }

@@ -1,0 +1,39 @@
+<ion-content class="ion-padding" [fullscreen]="true">
+  <div class="verify-container animate__animated animate__fadeIn">
+    <!-- Icon / Image -->
+    <div class="icon-wrapper">
+      <ion-icon name="mail-unread-outline"></ion-icon>
+    </div>
+
+    <!-- Content -->
+    <div class="content-wrapper">
+      <h1 class="title">Verifikasi Email Anda</h1>
+      
+      <p class="description">
+        Kami telah mengirimkan link verifikasi ke email Anda. 
+        <br><br>
+        <strong>Silakan cek kotak masuk (atau folder spam) Anda</strong> dan klik link tersebut untuk mengaktifkan akun SiProperti Anda.
+      </p>
+
+      <div class="action-buttons">
+        <ion-button expand="block" class="primary-btn" (click)="openEmailApp()">
+          Buka Aplikasi Email
+        </ion-button>
+        
+        <ion-button expand="block" fill="clear" class="resend-btn" (click)="resendEmail()" [disabled]="isResending">
+          <ion-icon name="reload-outline" slot="start" *ngIf="!isResending"></ion-icon>
+          <ion-spinner name="crescent" slot="start" *ngIf="isResending"></ion-spinner>
+          {{ isResending ? 'Mengirim ulang...' : 'Kirim Ulang Email' }}
+        </ion-button>
+      </div>
+      
+      <div class="check-status-wrapper">
+        <p class="status-text">Sudah verifikasi?</p>
+        <ion-button expand="block" fill="outline" class="outline-btn" (click)="checkStatus()">
+          Saya Sudah Verifikasi
+        </ion-button>
+      </div>
+
+    </div>
+  </div>
+</ion-content>

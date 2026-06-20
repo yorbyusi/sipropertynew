@@ -1,0 +1,172 @@
+<ion-content [fullscreen]="true" [scrollEvents]="true" (ionScroll)="onScroll($event)">
+    <!-- NAVBAR -->
+    <nav id="navbar" [class.navbar-scrolled]="isScrolled">
+        <div class="nav-inner">
+            <a routerLink="/welcome" class="nav-logo">
+                <div class="nav-logo-icon">
+                    <ion-icon name="business"></ion-icon>
+                </div>
+                <span class="nav-logo-text">Si<span>Properti</span></span>
+            </a>
+            <div class="nav-links">
+                <a (click)="scrollTo('beranda')">Beranda</a>
+                <a (click)="scrollTo('cara-kerja')">Cara Kerja</a>
+            </div>
+            <div class="nav-auth">
+                <button routerLink="/login" class="btn-ghost">Masuk</button>
+                <button routerLink="/register" class="btn-primary">Daftar Gratis</button>
+            </div>
+            <button class="nav-hamburger" (click)="toggleMenu()">
+                <ion-icon name="menu-outline"></ion-icon>
+            </button>
+        </div>
+        <div id="mobile-menu" [class.open]="menuOpen">
+            <div class="mobile-menu-inner">
+                <a (click)="scrollTo('beranda')">Beranda</a>
+                <a (click)="scrollTo('cara-kerja')">Cara Kerja</a>
+                <div class="mobile-divider">
+                    <button routerLink="/login" class="mobile-btn-ghost">Masuk</button>
+                    <button routerLink="/register" class="mobile-btn-primary">Daftar Gratis</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="beranda">
+        <div class="hero-overlay"></div>
+        <div class="hero-mesh"></div>
+        <div class="hero-blob blob-1"></div>
+        <div class="hero-blob blob-2"></div>
+
+        <div class="hero-inner">
+            <div>
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    <span class="hero-badge-text">Platform No.1 Properti Karawang</span>
+                </div>
+                <h1 class="hero-title">
+                    Temukan<br>
+                    <span class="hero-title-accent">Hotel & Apartemen</span><br>
+                    Terbaik di Karawang
+                </h1>
+                <p class="hero-desc">Booking mudah dan cepat untuk kebutuhan bisnis, keluarga, atau staycation. Harga transparan, tanpa biaya tersembunyi.</p>
+                <div class="hero-stats">
+                    <div><div class="hero-stat-val">20+</div><div class="hero-stat-lbl">Properti Pilihan</div></div>
+                    <div class="hero-stat-div"></div>
+                    <div><div class="hero-stat-val">5.000+</div><div class="hero-stat-lbl">Tamu Puas</div></div>
+                    <div class="hero-stat-div"></div>
+                    <div><div class="hero-stat-val">4.8 ★</div><div class="hero-stat-lbl">Rating Rata-Rata</div></div>
+                </div>
+                <div class="hero-btns">
+                    <button (click)="scrollTo('cara-kerja')" class="hero-btn-sec">
+                        Cara Kerja
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right floating cards -->
+            <div class="hero-cards">
+                <div class="hero-card hero-card-1">
+                    <div class="hero-card-header">
+                        <div class="hero-card-icon">
+                            <ion-icon name="bed"></ion-icon>
+                        </div>
+                        <div>
+                            <div class="hero-card-name">Resinda Hotel</div>
+                            <div class="hero-card-loc">Telukjambe Timur</div>
+                        </div>
+                    </div>
+                    <div class="hero-card-footer">
+                        <div class="hero-card-price">Rp 950.000<span>/mlm</span></div>
+                        <div class="hero-card-badge">★ 4.8</div>
+                    </div>
+                </div>
+                <div class="hero-card hero-card-2">
+                    <div class="hero-card-status">
+                        <span class="hero-card-dot"></span>
+                        <span class="hero-card-avail">Tersedia Sekarang</span>
+                    </div>
+                    <div class="hero-card-name">Mercure Karawang</div>
+                    <div class="hero-card-loc">Galuh Mas</div>
+                    <div class="hero-card-footer">
+                        <div class="price-accent">Rp 850.000/mlm</div>
+                        <div class="hero-card-badge">Bintang 4</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 72" fill="white" preserveAspectRatio="none">
+                <path d="M0 36C360 72 1080 0 1440 36V72H0V36Z"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section">
+        <div class="section-inner">
+            <span class="section-label">Mengapa SiProperti?</span>
+            <h2 class="section-title">Platform Properti Terpercaya di Karawang</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon bg-blue"><ion-icon name="location"></ion-icon></div>
+                    <div class="feature-title">Lokasi Strategis</div>
+                    <div class="feature-desc">Dekat exit tol, kawasan industri KIIC, dan pusat kota.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon bg-green"><ion-icon name="home"></ion-icon></div>
+                    <div class="feature-title">Pilihan Lengkap</div>
+                    <div class="feature-desc">Hotel berbintang hingga serviced apartment.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon bg-yellow"><ion-icon name="cash"></ion-icon></div>
+                    <div class="feature-title">Harga Transparan</div>
+                    <div class="feature-desc">Tidak ada biaya tersembunyi.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon bg-purple"><ion-icon name="flash"></ion-icon></div>
+                    <div class="feature-title">Booking Cepat</div>
+                    <div class="feature-desc">Konfirmasi instan dalam hitungan menit.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="cara-kerja">
+        <div class="section-inner">
+            <span class="section-label">Mudah & Cepat</span>
+            <h2 class="section-title">Cara Kerja SiProperti</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-num-circle"><ion-icon name="search"></ion-icon></div>
+                    <div class="step-label">Langkah 01</div>
+                    <div class="step-title">Cari Properti</div>
+                </div>
+                <div class="step">
+                    <div class="step-num-circle"><ion-icon name="checkmark-circle"></ion-icon></div>
+                    <div class="step-label">Langkah 02</div>
+                    <div class="step-title">Pilih & Booking</div>
+                </div>
+                <div class="step">
+                    <div class="step-num-circle"><ion-icon name="key"></ion-icon></div>
+                    <div class="step-label">Langkah 03</div>
+                    <div class="step-title">Check-in & Nikmati</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-bottom">
+                <span class="footer-copy">© 2026 SiProperti. All rights reserved.</span>
+                <span class="footer-made">Made with ❤️ in Karawang</span>
+            </div>
+        </div>
+    </footer>
+</ion-content>

@@ -51,8 +51,8 @@ export class RegisterPage {
     }).subscribe({
       next: async (res: any) => {
         loading.dismiss();
-        this.showToast('Akun berhasil dibuat! Selamat datang 🎉', 'success');
-        setTimeout(() => this.router.navigateByUrl('/home', { replaceUrl: true }), 1000);
+        this.showToast('Registrasi berhasil! Silakan cek email kamu.', 'success');
+        setTimeout(() => this.router.navigateByUrl('/verify-email', { replaceUrl: true }), 1000);
       },
       error: async (err: any) => {
         loading.dismiss();
