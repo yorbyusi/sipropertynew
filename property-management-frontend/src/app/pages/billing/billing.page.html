@@ -32,15 +32,15 @@
         <div 
           class="bill-card" 
           *ngFor="let bill of billings" 
-          [class.paid]="bill.status === 'paid'">
+          [class.paid]="isPaid(bill)">
           
           <div class="bill-header">
             <div class="period-info">
               <h3>{{ bill.period }}</h3>
               <p>{{ bill.unit_name || 'Unit Properti' }}</p>
             </div>
-            <div class="status-badge" [class]="bill.status">
-              {{ bill.status === 'paid' ? 'Lunas' : 'Belum Lunas' }}
+            <div class="status-badge" [ngClass]="{'paid': isPaid(bill), 'unpaid': !isPaid(bill)}">
+              {{ isPaid(bill) ? 'Lunas' : 'Belum Lunas' }}
             </div>
           </div>
 
@@ -55,7 +55,7 @@
             </div>
           </div>
 
-          <div class="bill-footer" *ngIf="bill.status === 'unpaid'">
+          <div class="bill-footer" *ngIf="!isPaid(bill)">
             <ion-button expand="block" class="pay-btn" (click)="payBill(bill)">
               Bayar Sekarang
             </ion-button>

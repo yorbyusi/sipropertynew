@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\ComplaintController;
 use App\Http\Controllers\Api\MaintenanceController;
 use App\Http\Controllers\Api\HistoryController;
 use App\Http\Controllers\Api\VerificationController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login']);
@@ -30,12 +31,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/profile', [AuthController::class, 'updateProfile']);
     Route::post('/profile/change-password', [AuthController::class, 'changePassword']);
 
-    // Units
+    // Units (read for all authenticated users)
     Route::get('/units', [UnitController::class, 'index']);
     Route::get('/units/{id}', [UnitController::class, 'show']);
-    Route::post('/units', [UnitController::class, 'store']);
-    Route::put('/units/{id}', [UnitController::class, 'update']);
-    Route::delete('/units/{id}', [UnitController::class, 'destroy']);
+
+    // Units management (admin only)
+    Route::middleware(\App\Http\Middleware\AdminApiMiddleware::class)->group(function () {
+        Route::post('/units', [UnitController::class, 'store']);
+        Route::put('/units/{id}', [UnitController::class, 'update']);
+        Route::delete('/units/{id}', [UnitController::class, 'destroy']);
+    });
 
     // Bookings
     Route::get('/bookings', [BookingController::class, 'index']);

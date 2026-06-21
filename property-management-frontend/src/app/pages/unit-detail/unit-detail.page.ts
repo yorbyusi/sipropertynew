@@ -79,7 +79,7 @@ export class UnitDetailPage implements OnInit {
       next: (res) => {
         loading.dismiss();
         this.showToast('Booking submitted successfully! Waiting for admin approval.', 'success');
-        this.router.navigate(['/pages/booking']);
+        this.router.navigate(['/booking']);
       },
       error: (err) => {
         loading.dismiss();

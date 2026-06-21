@@ -64,7 +64,8 @@ export class LoginPage implements OnInit {
       },
       error: (err) => {
         loading.dismiss();
-        this.showToast('Login failed. Please check your credentials.');
+        const msg = err?.error?.message || 'Login failed. Please check your credentials.';
+        this.showToast(msg);
         console.error(err);
       }
     });

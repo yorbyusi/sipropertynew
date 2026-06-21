@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from '../../services/api';
+import { AuthService } from '../../services/auth';
 import { AlertController, LoadingController, ToastController } from '@ionic/angular';
 
 @Component({
@@ -14,6 +15,7 @@ export class BillingPage implements OnInit {
 
   constructor(
     private apiService: ApiService,
+    private authService: AuthService,
     private alertCtrl: AlertController,
     private loadingCtrl: LoadingController,
     private toastCtrl: ToastController
@@ -26,37 +28,38 @@ export class BillingPage implements OnInit {
   loadBillings() {
     this.apiService.getBillings().subscribe({
       next: (res) => {
-        this.billings = res;
+        // Backend might return wrapped data like { data: [...] } or direct array
+        this.billings = res?.data ? res.data : (Array.isArray(res) ? res : []);
         this.calculateTotal();
       },
       error: (err) => {
-        this.loadMockData();
+        console.error('Failed to load billings', err);
+        this.billings = [];
+        this.calculateTotal();
       }
     });
   }
 
-  loadMockData() {
-    this.billings = [
-      { id: 101, period: 'April 2026', amount: 1500000, due_date: '2026-04-25', status: 'unpaid', unit_name: 'Apartment A-101' },
-      { id: 100, period: 'March 2026', amount: 1500000, due_date: '2026-03-25', status: 'paid', unit_name: 'Apartment A-101' }
-    ];
-    this.calculateTotal();
+  isPaid(bill: any): boolean {
+    const status = bill.status?.toLowerCase();
+    return status === 'paid' || status === 'lunas' || (bill.paid_at !== undefined && bill.paid_at !== null);
   }
 
   calculateTotal() {
     this.totalUnpaid = this.billings
-      .filter(b => b.status === 'unpaid')
-      .reduce((sum, b) => sum + b.amount, 0);
+      .filter(b => !this.isPaid(b))
+      .reduce((sum, b) => sum + (parseFloat(b.amount) || 0), 0);
   }
 
   async payBill(bill: any) {
+    if (this.isPaid(bill)) return;
     const alert = await this.alertCtrl.create({
-      header: 'Simulate Payment',
-      message: `You are about to pay Rp ${bill.amount.toLocaleString()} for ${bill.period}. This is a simulation.`,
+      header: 'Konfirmasi Pembayaran',
+      message: `Anda akan membayar tagihan sebesar Rp ${(parseFloat(bill.amount) || 0).toLocaleString()} untuk ${bill.period}.`,
       buttons: [
-        { text: 'Cancel', role: 'cancel' },
+        { text: 'Batal', role: 'cancel' },
         {
-          text: 'Pay Now',
+          text: 'Bayar Sekarang',
           handler: () => {
             this.processPayment(bill);
           }
@@ -67,7 +70,16 @@ export class BillingPage implements OnInit {
   }
 
   async processPayment(bill: any) {
-    const loading = await this.loadingCtrl.create({ message: 'Processing payment simulation...' });
+    if (this.isPaid(bill)) return;
+
+    console.log('--- Initiating Payment ---');
+    console.log('Current User ID:', this.authService.currentUserValue?.id);
+    console.log('Current User Role:', this.authService.getRole());
+    console.log('Billing ID:', bill.id);
+    console.log('Billing User ID:', bill.user_id);
+    console.log('Billing Status:', bill.status);
+
+    const loading = await this.loadingCtrl.create({ message: 'Processing payment...' });
     await loading.present();
 
     this.apiService.payBilling(bill.id).subscribe({
@@ -78,10 +90,17 @@ export class BillingPage implements OnInit {
       },
       error: (err) => {
         loading.dismiss();
-        // Simulation success
-        bill.status = 'paid';
-        this.calculateTotal();
-        this.showToast('Payment successful (Simulation)!', 'success');
+        console.error('Payment failed:', {
+          billingId: bill.id,
+          statusCode: err.status,
+          response: err.error
+        });
+
+        if (err.status === 403) {
+          this.showToast('Tagihan ini tidak bisa dibayar. Data tagihan mungkin bukan milik akun login saat ini.', 'danger');
+        } else {
+          this.showToast(err.error?.message || 'Payment failed.', 'danger');
+        }
       }
     });
   }
@@ -89,7 +108,7 @@ export class BillingPage implements OnInit {
   async showToast(message: string, color: string = 'primary') {
     const toast = await this.toastCtrl.create({
       message,
-      duration: 2000,
+      duration: 3000,
       position: 'bottom',
       color
     });

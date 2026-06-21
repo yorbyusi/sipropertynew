@@ -18,28 +18,34 @@ export class AuthService {
     return this.currentUserSubject.value;
   }
 
+  private extractToken(res: any): string | null {
+    return res?.token || res?.access_token || res?.data?.token || res?.data?.access_token || res?.authorization?.token || null;
+  }
+
+  private handleAuthResponse = (res: any) => {
+    const token = this.extractToken(res);
+    const user = res?.user || res?.data?.user || res;
+
+    if (token) {
+      localStorage.setItem('token', token);
+      localStorage.setItem('currentUser', JSON.stringify(user));
+      this.currentUserSubject.next(user);
+    }
+    return res;
+  };
+
   login(credentials: any): Observable<any> {
     return this.http.post<any>(`${this.apiUrl}/login`, credentials)
-      .pipe(map(user => {
-        if (user && user.token) {
-          localStorage.setItem('token', user.token);
-          localStorage.setItem('currentUser', JSON.stringify(user.user));
-          this.currentUserSubject.next(user.user);
-        }
-        return user;
-      }));
+      .pipe(map(this.handleAuthResponse));
   }
 
   register(userData: any): Observable<any> {
     return this.http.post<any>(`${this.apiUrl}/register`, userData)
-      .pipe(map(user => {
-        if (user && user.token) {
-          localStorage.setItem('token', user.token);
-          localStorage.setItem('currentUser', JSON.stringify(user.user));
-          this.currentUserSubject.next(user.user);
-        }
-        return user;
-      }));
+      .pipe(map(this.handleAuthResponse));
+  }
+
+  getToken(): string | null {
+    return localStorage.getItem('token');
   }
 
   resendEmailVerification(): Observable<any> {
@@ -58,5 +64,13 @@ export class AuthService {
 
   isAuthenticated(): boolean {
     return !!localStorage.getItem('token');
+  }
+
+  getRole(): string {
+    return this.currentUserSubject.value?.role || '';
+  }
+
+  isAdmin(): boolean {
+    return this.getRole() === 'admin';
   }
 }

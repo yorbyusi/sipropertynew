@@ -9,6 +9,7 @@ import { ApiService } from '../../services/api';
 })
 export class BookingPage implements OnInit {
   bookings: any[] = [];
+  isLoading = false;
 
   constructor(private apiService: ApiService) {}
 
@@ -17,42 +18,34 @@ export class BookingPage implements OnInit {
   }
 
   loadBookings() {
+    this.isLoading = true;
     this.apiService.getBookings().subscribe({
       next: (res) => {
         this.bookings = res;
+        this.isLoading = false;
       },
       error: (err) => {
         console.error('Failed to load bookings from API:', err);
+        this.isLoading = false;
       }
     });
   }
 
-  loadMockData() {
-    this.bookings = [
-      {
-        id: 1,
-        booking_date: new Date().toISOString(),
-        status: 'pending',
-        notes: 'Mohon info mengenai ketersediaan parkir mobil.',
-        unit: {
-          name: 'Deluxe Kost A1',
-          type: 'Kost',
-          price: 1500000,
-          image_url: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=80&w=800'
-        }
-      },
-      {
-        id: 2,
-        booking_date: new Date(Date.now() - 86400000 * 5).toISOString(),
-        status: 'rejected',
-        notes: 'Membutuhkan akses sewa harian/mingguan.',
-        unit: {
-          name: 'Premium Room B2',
-          type: 'Kost',
-          price: 2000000,
-          image_url: 'https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&q=80&w=800'
-        }
-      }
-    ];
+  getStatusLabel(status: string): string {
+    switch (status) {
+      case 'pending':  return 'Menunggu';
+      case 'approved': return 'Disetujui';
+      case 'rejected': return 'Ditolak';
+      default:         return status;
+    }
+  }
+
+  getStatusClass(status: string): string {
+    switch (status) {
+      case 'pending':  return 'status-pending';
+      case 'approved': return 'status-approved';
+      case 'rejected': return 'status-rejected';
+      default:         return '';
+    }
   }
 }

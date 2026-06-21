@@ -15,6 +15,7 @@ class Payment extends Model
         'payment_date',
         'payment_method',
         'transaction_id',
+        'status',
     ];
 
     public function billing()

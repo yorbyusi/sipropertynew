@@ -48,6 +48,7 @@ export class RegisterPage {
       email: this.email,
       phone: this.phone,
       password: this.password,
+      password_confirmation: this.confirmPassword,
     }).subscribe({
       next: async (res: any) => {
         loading.dismiss();

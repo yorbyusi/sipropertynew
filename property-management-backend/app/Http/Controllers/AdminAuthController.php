@@ -16,24 +16,31 @@ class AdminAuthController extends Controller
     }
 
     public function login(Request $request)
-    {
-        $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
+{
+    $credentials = $request->validate([
+        'email' => 'required|email',
+        'password' => 'required',
+    ]);
+
+    // 🔥 FIX: ambil user admin langsung dari DB
+    $user = \App\Models\User::where('email', $request->email)
+            ->where('role', 'admin')
+            ->first();
+
+    // 🔥 cek password manual (lebih stabil di hosting)
+    if (!$user || !\Illuminate\Support\Facades\Hash::check($request->password, $user->password)) {
+        return back()->withErrors([
+            'email' => 'Invalid credentials',
         ]);
-
-        if (auth()->attempt($credentials)) {
-            if (auth()->user()->role === 'admin') {
-                $request->session()->regenerate();
-                return redirect()->intended('/admin/dashboard');
-            }
-            
-            auth()->logout();
-            return back()->withErrors(['email' => 'You do not have admin access.']);
-        }
-
-        return back()->withErrors(['email' => 'The provided credentials do not match our records.']);
     }
+
+    // login manual (bypass auth()->attempt issue di hosting)
+    auth()->login($user);
+
+    $request->session()->regenerate();
+
+    return redirect('/admin/dashboard');
+}
 
     public function logout(Request $request)
     {

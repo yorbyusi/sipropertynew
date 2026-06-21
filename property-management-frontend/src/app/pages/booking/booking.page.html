@@ -12,11 +12,17 @@
     <p>Pantau status pengajuan sewa properti Anda secara langsung di sini.</p>
   </div>
 
-  <div class="booking-list" *ngIf="bookings && bookings.length > 0">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="ion-text-center ion-padding">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Memuat data booking...</p>
+  </div>
+
+  <div class="booking-list" *ngIf="!isLoading && bookings && bookings.length > 0">
     <div class="booking-card animate__animated animate__fadeInUp" *ngFor="let item of bookings; let i = index" [style.animation-delay]="(i * 0.1) + 's'">
       <div class="unit-image" [style.background-image]="'url(' + (item.unit?.image_url || 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=80&w=800') + ')'">
-        <div class="status-badge" [class]="item.status">
-          {{ item.status }}
+        <div class="status-badge" [class]="getStatusClass(item.status)">
+          {{ getStatusLabel(item.status) }}
         </div>
       </div>
       
@@ -43,7 +49,7 @@
   </div>
 
   <!-- Empty State -->
-  <div class="empty-state animate__animated animate__fadeIn" *ngIf="!bookings || bookings.length === 0">
+  <div class="empty-state animate__animated animate__fadeIn" *ngIf="!isLoading && (!bookings || bookings.length === 0)">
     <div class="empty-icon-wrapper">
       <ion-icon name="business-outline"></ion-icon>
     </div>

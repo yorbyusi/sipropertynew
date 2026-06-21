@@ -116,26 +116,36 @@ class AdminController extends Controller
     public function approveBooking($id)
     {
         $booking = Booking::findOrFail($id);
-        $booking->update(['status' => 'approved']);
 
-        $unit = $booking->unit;
-        $unit->update(['status' => 'occupied']);
+        \Illuminate\Support\Facades\DB::transaction(function () use ($booking) {
+            $booking->update([
+                'status' => 'approved_waiting_payment',
+                'approved_by' => auth()->id(),
+                'approved_at' => now(),
+            ]);
 
-        // Auto-create first billing when booking is approved
-        Billing::create([
-            'user_id'  => $booking->user_id,
-            'unit_id'  => $booking->unit_id,
-            'amount'   => $unit->price,
-            'period'   => now()->format('F Y'),
-            'due_date' => now()->addDays(7)->toDateString(),
-            'status'   => 'unpaid',
-        ]);
+            $unit = $booking->unit;
+            $unit->update(['status' => 'reserved']);
 
-        ActivityHistory::create([
-            'user_id'       => $booking->user_id,
-            'activity_type' => 'booking',
-            'description'   => 'Booking for ' . $unit->name . ' was approved by admin',
-        ]);
+            // Auto-create first billing when booking is approved
+            if (!$booking->billing) {
+                Billing::create([
+                    'booking_id' => $booking->id,
+                    'user_id'  => $booking->user_id,
+                    'unit_id'  => $booking->unit_id,
+                    'amount'   => $unit->price,
+                    'period'   => now()->format('F Y'),
+                    'due_date' => now()->addDays(7)->toDateString(),
+                    'status'   => 'unpaid',
+                ]);
+            }
+
+            ActivityHistory::create([
+                'user_id'       => $booking->user_id,
+                'activity_type' => 'booking',
+                'description'   => 'Booking for ' . $unit->name . ' was approved by admin',
+            ]);
+        });
 
         return redirect('/admin/bookings')->with('success', 'Booking approved and first bill generated.');
     }
@@ -143,13 +153,20 @@ class AdminController extends Controller
     public function rejectBooking($id)
     {
         $booking = Booking::findOrFail($id);
-        $booking->update(['status' => 'rejected']);
+        
+        \Illuminate\Support\Facades\DB::transaction(function () use ($booking) {
+            if ($booking->status === 'approved_waiting_payment' && $booking->unit->status === 'reserved') {
+                $booking->unit->update(['status' => 'available']);
+            }
 
-        ActivityHistory::create([
-            'user_id'       => $booking->user_id,
-            'activity_type' => 'booking',
-            'description'   => 'Booking for ' . $booking->unit->name . ' was rejected by admin',
-        ]);
+            $booking->update(['status' => 'rejected']);
+
+            ActivityHistory::create([
+                'user_id'       => $booking->user_id,
+                'activity_type' => 'booking',
+                'description'   => 'Booking for ' . $booking->unit->name . ' was rejected by admin',
+            ]);
+        });
 
         return redirect('/admin/bookings')->with('success', 'Booking rejected.');
     }

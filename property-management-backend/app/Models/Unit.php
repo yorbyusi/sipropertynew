@@ -13,7 +13,7 @@ class Unit extends Model
         'name',
         'type',
         'price',
-        'status', // available, occupied
+        'status', // available, reserved, occupied, maintenance
         'description',
         'image_url',
     ];
